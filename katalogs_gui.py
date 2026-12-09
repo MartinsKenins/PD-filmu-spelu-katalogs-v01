@@ -19,8 +19,18 @@ def pievienot_ierakstu():
     n = ievade_nosaukums.get()
     t = tips_var.get()
     z = ievade_zanrs.get()
-    v = int(ievade_vertejums.get())
     s = ievade_statuss.get()
+
+    # Datu pārbaude vērtējumam
+    try:
+        v = int(ievade_vertejums.get())
+    except ValueError:
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt veselam skaitlim!")
+        return
+
+    if v < 0 or v > 10:
+        messagebox.showerror("Kļūda", "Vērtējumam jābūt robežās no 0 līdz 10!")
+        return
 
     katalogs.append({
         "nosaukums": n,
@@ -51,8 +61,8 @@ ievade_nosaukums = tk.Entry(logs)
 ievade_nosaukums.pack()
 
 tk.Label(logs, text="Tips (Filma/Spēle):").pack()
-tips_var = tk.StringVar(value="Filma")   # Noklusējuma vērtība
-izvelne = tk.OptionMenu(logs, tips_var, "Filma", "Spēle") # Izveido izvēles menu, kurā var izvēlēties no vērtīobām "Filma" vai "Spēle"
+tips_var = tk.StringVar(value="Filma")
+izvelne = tk.OptionMenu(logs, tips_var, "Filma", "Spēle")
 izvelne.pack()
 
 tk.Label(logs, text="Žanrs:").pack()
